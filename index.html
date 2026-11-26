@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="fil" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comelec Village • Buhay Pamilya Sa San Sebastian, Kawit</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --warm-canvas: #fcf9f2;
+      --warm-blush: #f7ebd4;
+      --warm-sage: #e8f1eb;
+      --botanical-deep: #12261b;
+      --warm-gold: #b8843b;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 8% 6%, var(--warm-blush) 0%, transparent 46%),
+        radial-gradient(circle at 92% 28%, var(--warm-sage) 0%, transparent 48%),
+        linear-gradient(180deg, #fdfbf6 0%, #f8f3e8 50%, #f5efe2 100%);
+      color: #24211e;
+      transition: background 1.2s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-script-tagline {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    @keyframes curtainAutoHide {
+      0% { transform: translateY(0%); opacity: 1; }
+      100% { transform: translateY(-100%); opacity: 0; pointer-events: none; visibility: hidden; }
+    }
+
+    #royaleCurtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 30%, #fffdf8 0%, #f6ebd6 55%, #e3ede6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: curtainAutoHide 0.6s cubic-bezier(0.77, 0, 0.175, 1) 0.95s forwards;
+    }
+
+    #royaleCurtain.curtain-up {
+      animation: curtainAutoHide 0.4s cubic-bezier(0.77, 0, 0.175, 1) 0s forwards;
+    }
+
+    @keyframes driftSlow {
+      0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+      50% { transform: translate3d(28px, -18px, 0) scale(1.06); }
+    }
+    .orb-a { animation: driftSlow 11s ease-in-out infinite; }
+    .orb-b { animation: driftSlow 14s ease-in-out 2.5s infinite reverse; }
+
+    @keyframes swayFrameA {
+      0%, 100% { transform: rotate(-1.6deg) translateY(0px); }
+      50% { transform: rotate(-0.3deg) translateY(-6px); }
+    }
+    @keyframes swayFrameB {
+      0%, 100% { transform: rotate(2.2deg) translateY(0px); }
+      50% { transform: rotate(0.7deg) translateY(5px); }
+    }
+    .sway-a { animation: swayFrameA 8.5s ease-in-out infinite; }
+    .sway-b { animation: swayFrameB 9.5s ease-in-out 1.2s infinite; }
+
+    input[type="range"].editorial-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      outline: none;
+    }
+    input[type="range"].editorial-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e8b959;
+      border: 2px solid #12261b;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].editorial-range::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200/80 selection:text-emerald-950">
+
+  <!-- LOADING SCREEN -->
+  <div id="royaleCurtain" onclick="this.classList.add('curtain-up')" aria-hidden="true">
+    <div class="px-9 py-7 rounded-[2rem] bg-[#fffdf9]/95 shadow-[0_24px_60px_-15px_rgba(18,38,27,0.16)] border border-[#e5d5b5] text-center">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#12261b] text-[#e8b959] font-serif-display text-2xl font-bold tracking-wider mx-auto shadow-md">
+        CV
+      </div>
+      <p class="font-serif-display text-2xl font-semibold text-[#12261b] mt-3 tracking-wide uppercase">
+        Comelec Village
+      </p>
+      <p class="font-serif-display italic text-base text-[#8a6127] mt-1">
+        Sandali lang, inaayos ang view…
+      </p>
+    </div>
+  </div>
+
+  <!-- EDITORIAL HEADER -->
+  <header class="sticky top-0 z-40 bg-[#fdfbf6]/85 backdrop-blur-xl border-b border-[#e6dcc8]/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+      <div class="inline-flex items-center gap-3.5">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#12261b] text-[#e8b959] flex items-center justify-center font-serif-display text-lg sm:text-xl font-bold tracking-wider shrink-0 shadow-xs">
+          CV
+        </div>
+        <div class="border-l border-[#d8ccb6] pl-3.5">
+          <span class="text-[11px] uppercase tracking-[0.24em] text-[#163324] font-semibold block">
+            Comelec Village &bull; Kawit
+          </span>
+          <span class="text-[11px] text-stone-500 font-light tracking-wide block">
+            Brgy. San Sebastian, Kawit, Cavite &bull; Masaito Homes
+          </span>
+        </div>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-2.5">
+        <a href="#mga-house-model" class="px-4 py-2 rounded-full text-xs font-medium text-[#163324] hover:bg-[#eef5f0] transition">
+          9 House Models
+        </a>
+        <a href="#kuha-detalye" class="px-4 py-2 rounded-full text-xs font-medium bg-[#12261b] text-[#f6ebd4] hover:bg-[#1b3828] transition">
+          Kunin Ang Computation
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO LANDING SECTION -->
+  <section class="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <div class="orb-a absolute -top-28 -left-24 w-[28rem] h-[28rem] rounded-full bg-[#edd7ae]/40 blur-3xl pointer-events-none"></div>
+    <div class="orb-b absolute -bottom-24 right-0 w-[30rem] h-[30rem] rounded-full bg-[#cde0d3]/40 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- KALIWA -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#fffdf8]/90 border border-[#e3d5ba] shadow-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#b8843b]"></span>
+            <span class="text-[11px] font-medium uppercase tracking-[0.22em] text-[#1a3a29]">
+              Brgy. San Sebastian, Kawit &bull; Masaito Homes
+            </span>
+          </div>
+
+          <h1 id="heroTitle" class="font-serif-display text-4xl sm:text-[3.3rem] font-semibold text-[#1b1917] leading-[1.08] tracking-[-0.01em] transition-all duration-500">
+            Mas magaan ang buhay-pamilya kapag malapit sa biyahe at kumpleto na ang tahanan.
+          </h1>
+
+          <p id="heroDesc" class="text-base sm:text-[1.06rem] text-stone-600 font-light leading-[1.75] max-w-xl">
+            Dito sa <strong class="font-semibold text-stone-800">Comelec Village</strong> sa Brgy. San Sebastian, Kawit, Cavite, may 9 na complete-turnover house models na may parking space—mula sa compact townhouses hanggang 4-bedroom single-attached homes.
+          </p>
+
+          <!-- AUTO SLIDE PROGRESS BAR -->
+          <div class="pt-1 max-w-md">
+            <div class="flex items-center justify-between text-[11px] tracking-wider uppercase mb-2.5">
+              <span class="text-stone-400 font-medium">Mga Tampok Na Bahay</span>
+              <span id="slideIndicatorText" class="text-[#8a6127] font-semibold">Chesca Series &bull; Townhouse</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="slide-bar h-[3px] flex-1 rounded-full bg-[#163324] transition-all duration-500"></span>
+              <span class="slide-bar h-[3px] flex-1 rounded-full bg-[#ded5c3] transition-all duration-500"></span>
+              <span class="slide-bar h-[3px] flex-1 rounded-full bg-[#ded5c3] transition-all duration-500"></span>
+              <span class="slide-bar h-[3px] flex-1 rounded-full bg-[#ded5c3] transition-all duration-500"></span>
+            </div>
+          </div>
+
+          <div class="pt-3 flex flex-wrap items-center gap-3.5">
+            <a href="#mga-house-model" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-[#12261b] hover:bg-[#1b3828] text-[#f6ebd4] font-medium text-sm tracking-wide shadow-[0_12px_28px_-8px_rgba(18,38,27,0.35)] transition-all duration-300 cursor-pointer">
+              Tingnan Ang 9 Models
+            </a>
+            <a href="#kuha-detalye" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-[#fffdf8] hover:bg-[#f7efe0] text-[#1b1917] border border-[#d6c5a5] font-medium text-sm tracking-wide transition-all duration-300 cursor-pointer">
+              Kunin Ang Detalye &amp; Info
+            </a>
+          </div>
+        </div>
+
+        <!-- KANAN -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative mx-auto max-w-xl">
+            <div class="sway-b hidden sm:block absolute -top-6 -right-4 w-52 rounded-[1.75rem] bg-[#fffdf9] p-2.5 shadow-[0_20px_45px_-15px_rgba(28,25,23,0.16)] border border-[#e6d8be] z-0">
+              <div class="aspect-[4/3] rounded-[1.2rem] overflow-hidden bg-stone-100">
+                <img
+                  id="peekPhoto"
+                  src="https://drive.google.com/thumbnail?id=1iqAqP3hO-ySXBXMTQ6DJhMdF6cfE0aPb&sz=w1000"
+                  alt="Audrey Expanded Inner"
+                  class="w-full h-full object-cover object-top transition-opacity duration-500"
+                />
+              </div>
+              <p id="peekCaption" class="font-serif-display italic text-xs text-stone-600 px-2 pt-2 pb-1">
+                Complete turnover na lahat ng units.
+              </p>
+            </div>
+
+            <div id="heroCard" class="sway-a relative z-10 rounded-[2.25rem] bg-[#fffdf9] p-3.5 sm:p-4 shadow-[0_28px_65px_-20px_rgba(28,25,23,0.18)] border border-[#e6d8be] transition-transform duration-300">
+              <div class="aspect-[4/3] rounded-[1.6rem] overflow-hidden bg-stone-100">
+                <img
+                  id="mainStagePhoto"
+                  src="https://drive.google.com/thumbnail?id=1MGM-92ZSopvLeDOKiYDHTuglUF_YG_Xv&sz=w1400"
+                  alt="House Model sa Comelec Village Kawit"
+                  class="w-full h-full object-cover object-top transition-opacity duration-500"
+                />
+              </div>
+              <div class="pt-4 pb-1 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div>
+                  <span id="mainPhotoLabel" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9b6d2c] block">
+                    Chesca Expanded Inner &bull; Townhouse
+                  </span>
+                  <p id="mainPhotoNote" class="font-serif-display text-lg font-medium text-stone-800 mt-0.5">
+                    2 Bedrooms, 1 T&amp;B, may parking space at &#8369;10,000 reservation.
+                  </p>
+                </div>
+                <span class="text-[11px] font-medium text-[#163324] bg-[#eef5f0] border border-[#cde0d3] px-3.5 py-1.5 rounded-full self-start sm:self-center shrink-0">
+                  San Sebastian, Kawit
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ORGANIC CURVED DIVIDER -->
+  <div class="w-full overflow-hidden leading-none text-[#fffdf9]/70">
+    <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-7 sm:h-11 preserve-3d">
+      <path d="M0 48H1440V14C1180 46 880 -8 540 22C260 46 90 28 0 14V48Z" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- HOUSE MODEL UNITS (ALL 9 MODELS) + ACTUAL FLYER / FLOOR PLAN -->
+  <section id="mga-house-model" class="py-12 sm:py-16 bg-[#fffdf9]/70">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="rounded-[2.5rem] bg-[#fffdf9] border border-[#e5d9c3] shadow-[0_26px_70px_-24px_rgba(18,38,27,0.14)] p-6 sm:p-11 space-y-8">
+
+        <!-- TOP HEADER + 3 CATEGORY TABS -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#ebe2d1] pb-7">
+          <div class="space-y-2">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#163324] block">
+              Comelec Village &bull; Brgy. San Sebastian, Kawit, Cavite
+            </span>
+            <h2 class="font-serif-display text-3xl sm:text-[2.75rem] font-semibold text-[#1b1917] leading-tight">
+              Chesca, Audrey, Felicity, Danna &amp; Era
+            </h2>
+            <p class="text-sm sm:text-base text-stone-600 font-light max-w-2xl">
+              Piliin ang model series at variant sa ibaba para makita ang kumpletong flyer, floor plan, at sample Bank Financing computation.
+            </p>
+          </div>
+
+          <!-- SERIES FILTER TABS -->
+          <div class="inline-flex flex-wrap rounded-2xl bg-[#f4ede0] p-1.5 border border-[#e2d4ba] gap-1 self-start lg:self-end">
+            <button type="button" data-series="chesca" class="series-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#12261b] text-[#f6ebd4] shadow-xs transition cursor-pointer">
+              Chesca Series (3)
+            </button>
+            <button type="button" data-series="audrey" class="series-tab px-4 py-2 rounded-xl text-xs font-medium text-stone-700 hover:text-stone-950 transition cursor-pointer">
+              Audrey Series (3)
+            </button>
+            <button type="button" data-series="single" class="series-tab px-4 py-2 rounded-xl text-xs font-medium text-stone-700 hover:text-stone-950 transition cursor-pointer">
+              Single-Attached (3)
+            </button>
+          </div>
+        </div>
+
+        <!-- MODEL VARIANT SELECTOR CARDS -->
+        <div id="variantGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5"></div>
+
+        <!-- ACTIVE MODEL DETAILS & BANK FINANCING COMPUTATION -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- LEFT: FULL FLYER & FLOOR PLAN SHEET -->
+          <div class="lg:col-span-6">
+            <div class="rounded-[2rem] bg-[#f8f3e8] p-3.5 sm:p-4 border border-[#e5d7bd] shadow-sm">
+              <div class="w-full rounded-[1.5rem] overflow-hidden bg-white flex items-center justify-center">
+                <img
+                  id="modelPhoto"
+                  src="https://drive.google.com/thumbnail?id=1-mmH_TfQGuggaZBJm9Khu09JWW8Ehqnq&sz=w1400"
+                  alt="Comelec Village House Model Flyer"
+                  class="w-full max-h-[620px] object-contain transition-all duration-300"
+                />
+              </div>
+              <div class="mt-3.5 px-2 pb-1 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span id="modelPhotoBadge" class="font-semibold uppercase tracking-[0.14em] text-[#163324]">
+                  Chesca Basic Inner &bull; Complete Turnover
+                </span>
+                <span id="modelTurnoverNote" class="text-stone-600 font-medium">
+                  TCP: &#8369;2,725,800 &bull; &#8369;10,000 Reservation
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: SPECS, PROPORTION & SAMPLE COMPUTATION -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="modelCategoryPill" class="text-[10px] font-semibold uppercase tracking-[0.2em] px-3.5 py-1 rounded-full bg-[#f6ebd4] text-[#8a6127] border border-[#e3cfa6]">
+                Townhouse &bull; Complete Turnover
+              </span>
+              <span id="modelLotPill" class="text-xs font-medium px-3.5 py-1 rounded-full bg-[#eef5f0] text-[#163324] border border-[#cde0d3]">
+                36 sqm Floor &bull; 44 sqm Lot
+              </span>
+            </div>
+
+            <h3 id="modelHeadline" class="font-serif-display text-2xl sm:text-[2.15rem] font-semibold text-[#1b1917] leading-snug">
+              Chesca Basic Inner — Practical na panimulang tahanan na may parking space.
+            </h3>
+
+            <p id="modelDesc" class="text-sm sm:text-[0.96rem] text-stone-600 font-light leading-relaxed">
+              Complete turnover townhouse sa Comelec Village, Brgy. San Sebastian, Kawit na may 36 sqm floor area at 44 sqm lot area—may 2 bedrooms, 1 toilet &amp; bath, at nakalaang parking space.
+            </p>
+
+            <!-- FLOOR VS LOT PROPORTION BAR -->
+            <div class="rounded-2xl bg-[#faf6ee] border border-[#e7dcc7] p-4 space-y-2">
+              <div class="flex items-center justify-between text-xs font-medium text-stone-700">
+                <span>Floor vs. Lot Area Ratio</span>
+                <span id="footprintRatioText" class="text-[#163324] font-semibold">36 sqm Floor / 44 sqm Lot</span>
+              </div>
+              <div class="h-2 w-full rounded-full bg-[#e6decb] overflow-hidden flex">
+                <div id="barFloor" class="h-full bg-[#163324] transition-all duration-500" style="width: 45%;"></div>
+                <div id="barLot" class="h-full bg-[#c99649] transition-all duration-500" style="width: 55%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-stone-500 font-light">
+                <span id="barFloorLabel">&#9632; Floor Area: 36 sqm</span>
+                <span id="barLotLabel">&#9632; Lot Area: 44 sqm</span>
+              </div>
+            </div>
+
+            <!-- 4 KEY UNIT SPECS -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-[#faf6ee] border border-[#e7dcc7] p-3.5">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-400 block">Rooms &amp; Bath</span>
+                <span id="specLayoutRooms" class="text-sm font-semibold text-stone-900 block mt-0.5">2 Bedrooms &bull; 1 T&amp;B</span>
+              </div>
+              <div class="rounded-2xl bg-[#faf6ee] border border-[#e7dcc7] p-3.5">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-400 block">Turnover &amp; Parking</span>
+                <span id="specExterior" class="text-sm font-semibold text-stone-900 block mt-0.5">Complete &bull; With Parking</span>
+              </div>
+              <div class="rounded-2xl bg-[#faf6ee] border border-[#e7dcc7] p-3.5">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-400 block">Reservation Fee</span>
+                <span id="specReservation" class="text-sm font-semibold text-[#163324] block mt-0.5">&#8369;10,000 to Reserve</span>
+              </div>
+              <div class="rounded-2xl bg-[#faf6ee] border border-[#e7dcc7] p-3.5">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-400 block">Developer</span>
+                <span id="specDeveloper" class="text-sm font-semibold text-stone-900 block mt-0.5">Masaito Homes</span>
+              </div>
+            </div>
+
+            <!-- BANK FINANCING SAMPLE COMPUTATION BOX -->
+            <div class="rounded-2xl bg-[#12261b] text-[#f7f2e7] p-5 border border-[#234231] space-y-3 shadow-lg">
+              <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#e8b959]">
+                  Sample Bank Financing Computation
+                </span>
+                <span id="compModelTag" class="text-[11px] font-medium text-stone-300">
+                  Chesca Basic Inner
+                </span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5 pt-0.5">
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Total Contract Price</span>
+                  <span id="compTcp" class="font-serif-display text-lg sm:text-xl font-semibold text-white block mt-0.5">&#8369;2,725,800</span>
+                </div>
+                <div>
+                  <span id="compDpLabel" class="text-[10px] uppercase tracking-wider text-stone-400 block">15 Mos. DP</span>
+                  <span id="compDp" class="font-serif-display text-lg sm:text-xl font-semibold text-[#f0cb7b] block mt-0.5">&#8369;17,505.33</span>
+                </div>
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider text-stone-400 block">20 Yrs. Monthly</span>
+                  <span id="compMa" class="font-serif-display text-lg sm:text-xl font-semibold text-[#9be0b5] block mt-0.5">&#8369;20,519.72</span>
+                </div>
+              </div>
+              <p class="text-[11px] text-stone-400 font-light">
+                *For cascading purposes only. Subject to official Masaito Homes pricelist &amp; bank approval.
+              </p>
+            </div>
+
+            <!-- SELECT MODEL FOR LEAD FORM -->
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                id="selectModelForFormBtn"
+                class="px-6 py-3.5 rounded-full bg-[#12261b] hover:bg-[#1b3828] text-[#f6ebd4] font-medium text-xs sm:text-sm shadow-md transition cursor-pointer"
+              >
+                I-sama Ang Model Na Ito Sa Form &darr;
+              </button>
+              <span id="modelFormStatus" class="text-xs font-medium text-[#163324]"></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MGA SANDALI SA KOMUNIDAD (PICS + EDITORIAL CHAPTERS) -->
+  <section id="sandali-sa-komunidad" class="py-14 sm:py-20 space-y-16 sm:space-y-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#e4d9c5] pb-7">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#163324] block">
+          Buhay Sa Comelec Village, Kawit
+        </span>
+        <h2 class="font-serif-display text-3xl sm:text-[2.75rem] font-semibold text-[#1b1917] mt-1.5 leading-tight">
+          Apat na dahilan kung bakit sulit ang lokasyon sa Kawit.
+        </h2>
+      </div>
+      <p class="font-serif-display italic text-base sm:text-lg text-[#8a6127]">
+        Brgy. San Sebastian, Kawit, Cavite
+      </p>
+    </div>
+
+    <!-- ROW 1: COMPLETE TURNOVER -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+        <div class="lg:col-span-7">
+          <div class="rounded-[2.25rem] bg-[#fffdf9] p-3 shadow-[0_24px_55px_-20px_rgba(28,25,23,0.15)] border border-[#e6d8be] overflow-hidden aspect-[4/3]">
+            <img
+              src="https://drive.google.com/thumbnail?id=1MGM-92ZSopvLeDOKiYDHTuglUF_YG_Xv&sz=w1400"
+              alt="Chesca Model sa Comelec Village"
+              class="w-full h-full object-cover object-top rounded-[1.65rem]"
+            />
+          </div>
+        </div>
+        <div class="lg:col-span-5 lg:-ml-12 relative z-10 rounded-[2rem] bg-[#fffdf9]/95 backdrop-blur-md p-7 sm:p-9 shadow-[0_20px_50px_-15px_rgba(28,25,23,0.12)] border border-[#e5d9c3]">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9b6d2c]">01 &bull; Complete Turnover</span>
+            <span class="font-serif-display italic text-sm text-stone-400">Masaito Homes</span>
+          </div>
+          <h3 class="font-serif-display text-2xl sm:text-[1.75rem] font-semibold text-stone-900 mt-2 leading-snug">
+            Handa nang tirhan pagka-turnover
+          </h3>
+          <p class="text-sm sm:text-[0.95rem] text-stone-600 font-light mt-3 leading-relaxed">
+            Lahat ng 9 house models sa Comelec Village ay <strong class="font-medium text-stone-800">Complete Turnover</strong>—may partition na ang mga kwarto, kisame, tiles, pintura, at sariling parking space.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2: MAY PARKING SPACE -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+        <div class="lg:col-span-5 lg:-mr-12 relative z-10 order-2 lg:order-1 rounded-[2rem] bg-[#fffdf9]/95 backdrop-blur-md p-7 sm:p-9 shadow-[0_20px_50px_-15px_rgba(28,25,23,0.12)] border border-[#e5d9c3]">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#163324]">02 &bull; Sariling Parking</span>
+            <span class="font-serif-display italic text-sm text-stone-400">36–86 sqm Floor</span>
+          </div>
+          <h3 class="font-serif-display text-2xl sm:text-[1.75rem] font-semibold text-stone-900 mt-2 leading-snug">
+            Hindi problema ang garahe ng pamilya
+          </h3>
+          <p class="text-sm sm:text-[0.95rem] text-stone-600 font-light mt-3 leading-relaxed">
+            Mula Chesca hanggang Audrey, Felicity, Danna, at Era, may nakalaang parking space ang bawat unit para ligtas at maayos ang sasakyan sa loob ng lote.
+          </p>
+        </div>
+        <div class="lg:col-span-7 order-1 lg:order-2">
+          <div class="rounded-[2.25rem] bg-[#fffdf9] p-3 shadow-[0_24px_55px_-20px_rgba(28,25,23,0.15)] border border-[#e6d8be] overflow-hidden aspect-[4/3]">
+            <img
+              src="https://drive.google.com/thumbnail?id=1iqAqP3hO-ySXBXMTQ6DJhMdF6cfE0aPb&sz=w1400"
+              alt="Audrey Expanded Inner"
+              class="w-full h-full object-cover object-top rounded-[1.65rem]"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 3: KAWIT ACCESSIBILITY -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+        <div class="lg:col-span-7">
+          <div class="rounded-[2.25rem] bg-[#fffdf9] p-3 shadow-[0_24px_55px_-20px_rgba(28,25,23,0.15)] border border-[#e6d8be] overflow-hidden aspect-[4/3]">
+            <img
+              src="https://drive.google.com/thumbnail?id=1ARgpNmvGBSrmWAMAYockD67-Wzz-hDu2&sz=w1400"
+              alt="Felicity Single Attached"
+              class="w-full h-full object-cover object-top rounded-[1.65rem]"
+            />
+          </div>
+        </div>
+        <div class="lg:col-span-5 lg:-ml-12 relative z-10 rounded-[2rem] bg-[#fffdf9]/95 backdrop-blur-md p-7 sm:p-9 shadow-[0_20px_50px_-15px_rgba(28,25,23,0.12)] border border-[#e5d9c3]">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9b6d2c]">03 &bull; Lokasyon Sa Kawit</span>
+            <span class="font-serif-display italic text-sm text-stone-400">CAVITEX &amp; EVO City</span>
+          </div>
+          <h3 class="font-serif-display text-2xl sm:text-[1.75rem] font-semibold text-stone-900 mt-2 leading-snug">
+            Mas mabilis papuntang Metro Manila
+          </h3>
+          <p class="text-sm sm:text-[0.95rem] text-stone-600 font-light mt-3 leading-relaxed">
+            Nasa <strong class="font-medium text-stone-800">Brgy. San Sebastian, Kawit, Cavite</strong>—malapit sa CAVITEX Centennial Exit, EVO City, Maple Grove, at mga pangunahing commercial hubs.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 4: LUMAKING PAMILYA -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+        <div class="lg:col-span-5 lg:-mr-12 relative z-10 order-2 lg:order-1 rounded-[2rem] bg-[#fffdf9]/95 backdrop-blur-md p-7 sm:p-9 shadow-[0_20px_50px_-15px_rgba(28,25,23,0.12)] border border-[#e5d9c3]">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#163324]">04 &bull; Hanggang 4 Bedrooms</span>
+            <span class="font-serif-display italic text-sm text-stone-400">Danna &amp; Era</span>
+          </div>
+          <h3 class="font-serif-display text-2xl sm:text-[1.75rem] font-semibold text-stone-900 mt-2 leading-snug">
+            May malaking single-attached option
+          </h3>
+          <p class="text-sm sm:text-[0.95rem] text-stone-600 font-light mt-3 leading-relaxed">
+            Kung kailangan ng mas malaking espasyo para sa lumalaking pamilya, may 3-bedroom (<strong class="font-medium text-stone-800">Danna</strong>) at 4-bedroom (<strong class="font-medium text-stone-800">Era</strong>) models na may 2 toilet &amp; bath.
+          </p>
+        </div>
+        <div class="lg:col-span-7 order-1 lg:order-2">
+          <div class="rounded-[2.25rem] bg-[#fffdf9] p-3 shadow-[0_24px_55px_-20px_rgba(28,25,23,0.15)] border border-[#e6d8be] overflow-hidden aspect-[4/3]">
+            <img
+              src="https://drive.google.com/thumbnail?id=1VcSjb2j_4c0uIvBhAzaR3y8nEhZ6Lzxb&sz=w1400"
+              alt="Era 4-Bedroom Model"
+              class="w-full h-full object-cover object-top rounded-[1.65rem]"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA SA PAMILYA MO (INTERACTIVE PRIORITY + COMMUTE CALCULATOR) -->
+  <section id="para-sa-pamilya-mo" class="py-12 sm:py-16">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="rounded-[2.5rem] bg-[#fffdf9] border border-[#e5d9c3] shadow-[0_24px_65px_-22px_rgba(28,25,23,0.12)] p-7 sm:p-12">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#9b6d2c] block">
+          Para Sa Pamilya Mo
+        </span>
+        <h2 class="font-serif-display text-3xl sm:text-[2.6rem] font-semibold text-[#1b1917] mt-1.5 leading-tight">
+          Alin ang mas tugma sa hanap ninyo ngayon?
+        </h2>
+        <p class="text-sm sm:text-base text-stone-600 font-light mt-2 max-w-2xl leading-relaxed">
+          Piliin ang prayoridad ng pamilya at i-adjust ang na-save na oras sa biyahe sa <strong class="font-medium text-stone-800">Comelec Village (Brgy. San Sebastian, Kawit, Cavite)</strong> para ma-auto-fill ang tugmang model sa form.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-7">
+          <button type="button" data-pick="oras" class="pick-btn p-4.5 rounded-2xl text-left border border-[#163324] bg-[#eef5f0]/75 transition-all duration-200 cursor-pointer">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#163324] block">01 &bull; Starter Family</span>
+            <span class="font-serif-display text-lg font-semibold text-stone-900 block mt-1">Panimulang bahay (&#8369;10k Res.)</span>
+          </button>
+          <button type="button" data-pick="bata" class="pick-btn p-4.5 rounded-2xl text-left border border-[#e5d9c3] bg-[#faf6ee] hover:border-[#b8843b] transition-all duration-200 cursor-pointer">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9b6d2c] block">02 &bull; Dagdag Espasyo</span>
+            <span class="font-serif-display text-lg font-semibold text-stone-900 block mt-1">May balcony o mas malaking lote</span>
+          </button>
+          <button type="button" data-pick="bukas" class="pick-btn p-4.5 rounded-2xl text-left border border-[#e5d9c3] bg-[#faf6ee] hover:border-[#b8843b] transition-all duration-200 cursor-pointer">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-600 block">03 &bull; Malaking Pamilya</span>
+            <span class="font-serif-display text-lg font-semibold text-stone-900 block mt-1">3 hanggang 4 Bedrooms</span>
+          </button>
+        </div>
+
+        <div class="mt-7 rounded-[2rem] bg-gradient-to-br from-[#12261b] via-[#173123] to-[#1f2923] text-[#f7f2e7] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center shadow-inner">
+          <div class="lg:col-span-7 space-y-4">
+            <span id="pickBadge" class="inline-block text-[10px] font-semibold uppercase tracking-[0.22em] px-3.5 py-1 rounded-full bg-[#e8b959]/15 text-[#f0cb7b] border border-[#e8b959]/30">
+              Rekomendado: Chesca &amp; Audrey Basic
+            </span>
+
+            <p id="pickHeading" class="font-serif-display text-2xl sm:text-[1.85rem] font-semibold text-[#f3cf82] leading-snug">
+              Complete turnover townhouse na &#8369;10,000 lang ang reservation.
+            </p>
+
+            <p id="pickBody" class="text-sm sm:text-[0.95rem] text-stone-200/90 font-light leading-relaxed">
+              Swak sa panimulang pamilya ang <strong class="font-medium text-white">Chesca Basic/Expanded</strong> (&#8369;2.72M–&#8369;2.86M TCP) at <strong class="font-medium text-white">Audrey Basic Inner</strong> (&#8369;3.37M TCP)—parehong 2 bedrooms, complete turnover, at may sariling parking space sa Kawit.
+            </p>
+
+            <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="commuteSlider" class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#ecd194]">
+                  Na-save na oras sa biyahe via CAVITEX:
+                </label>
+                <span id="commuteLabel" class="text-xs font-semibold px-3 py-1 rounded-full bg-[#e8b959] text-[#12261b]">
+                  60 mins / araw (~30 hrs / buwan)
+                </span>
+              </div>
+              <input
+                id="commuteSlider"
+                type="range"
+                min="15"
+                max="150"
+                step="15"
+                value="60"
+                class="editorial-range w-full"
+              />
+              <p id="commuteImpact" class="text-xs text-stone-300 font-light">
+                Katumbas ng dagdag na 60 minutong pahinga kasama ang pamilya bawat araw dahil malapit sa Kawit Exit.
+              </p>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                id="applyPriorityBtn"
+                class="px-5 py-2.5 rounded-full bg-[#e8b959] hover:bg-[#f0c770] text-[#12261b] font-semibold text-xs sm:text-sm transition cursor-pointer shadow-md"
+              >
+                I-sama Ang Priority Ko Sa Form &darr;
+              </button>
+              <span id="priorityCopiedTag" class="text-xs text-[#f0cb7b] font-light"></span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-[1.5rem] bg-[#fffdf9] p-2.5 shadow-2xl border border-[#e6d8be]/60">
+              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-stone-100">
+                <img
+                  id="pickPhoto"
+                  src="https://drive.google.com/thumbnail?id=1-mmH_TfQGuggaZBJm9Khu09JWW8Ehqnq&sz=w1400"
+                  alt="Preview ayon sa piniling prayoridad"
+                  class="w-full h-full object-cover object-top"
+                />
+              </div>
+              <p id="pickPhotoCaption" class="font-serif-display italic text-sm text-stone-700 px-2 pt-2.5 pb-1">
+                Chesca Basic Inner — &#8369;10,000 reservation, complete turnover.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOAL SECTION: KUNIN ANG EMAIL AT CONTACT NUMBER -->
+  <section id="kuha-detalye" class="py-12 sm:py-18">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8">
+      <div class="rounded-[2.5rem] bg-[#fffdf9] border border-[#e3d4b8] shadow-[0_28px_70px_-22px_rgba(18,38,27,0.14)] p-8 sm:p-12">
+        <div class="text-center max-w-xl mx-auto">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#9b6d2c] block">
+            Comelec Village &bull; San Sebastian, Kawit
+          </span>
+          <h2 class="font-serif-display text-3xl sm:text-[2.45rem] font-semibold text-[#1b1917] mt-2 leading-tight">
+            Iwan mo ang contact number at email mo para maipadala ang detalye.
+          </h2>
+          <p class="text-sm sm:text-base text-stone-600 font-light mt-2.5 leading-relaxed">
+            Ilagay mo lang ang pangalan, contact number, at email mo para ma-send namin ang updated pricelist, computation, at site viewing schedule sa Comelec Village Kawit.
+          </p>
+        </div>
+
+        <form id="inquiryForm" class="mt-8 space-y-4">
+          <div>
+            <label for="fullName" class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-600 mb-1.5">Pangalan Mo</label>
+            <input id="fullName" type="text" required placeholder="Hal. Marco Reyes" class="w-full px-4 py-3.5 rounded-2xl border border-[#dfd3bc] bg-[#faf6ee]/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#b8843b]/40 focus:border-[#b8843b] text-sm transition" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="phone" class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-600 mb-1.5">Contact Number (Mobile / Viber)</label>
+              <input id="phone" type="tel" required placeholder="09XX XXX XXXX" class="w-full px-4 py-3.5 rounded-2xl border border-[#dfd3bc] bg-[#faf6ee]/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#b8843b]/40 focus:border-[#b8843b] text-sm transition" />
+            </div>
+            <div>
+              <label for="email" class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-600 mb-1.5">Email Address</label>
+              <input id="email" type="email" required placeholder="pangalan@email.com" class="w-full px-4 py-3.5 rounded-2xl border border-[#dfd3bc] bg-[#faf6ee]/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#b8843b]/40 focus:border-[#b8843b] text-sm transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="notes" class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-600 mb-1.5">Napiling Model o Mensahe (Optional)</label>
+            <textarea id="notes" rows="3" placeholder="Hal. Interested sa Audrey Expanded Inner o gusto mag-schedule ng site tripping..." class="w-full px-4 py-3.5 rounded-2xl border border-[#dfd3bc] bg-[#faf6ee]/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#b8843b]/40 focus:border-[#b8843b] text-sm transition"></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn" class="w-full py-4 px-6 rounded-2xl bg-[#12261b] hover:bg-[#1b3828] text-[#f6ebd4] font-medium text-sm tracking-wide shadow-[0_14px_30px_-8px_rgba(18,38,27,0.35)] transition cursor-pointer">
+            Ipadala Ang Contact &amp; Email Ko
+          </button>
+
+          <p id="formFeedback" class="hidden text-sm font-medium text-[#163324] bg-[#eef5f0] border border-[#cde0d3] rounded-2xl px-4 py-3.5 text-center"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#12261b] text-stone-200 py-16 sm:py-20 px-4 sm:px-6 text-center mt-8">
+    <div class="max-w-3xl mx-auto flex flex-col items-center">
+      <p class="font-serif-display text-3xl sm:text-4xl tracking-[0.08em] uppercase text-[#f3f0e6]">
+        COMELEC VILLAGE
+      </p>
+      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.42em] uppercase text-[#e5be6b] mt-1.5 pl-[0.42em]">
+        MASAITO HOMES
+      </p>
+      <p class="font-script-tagline text-3xl sm:text-[2.85rem] text-[#e8b959] mt-3 leading-tight">
+        A place for the life you're building.
+      </p>
+      <p class="text-[11px] sm:text-xs font-medium tracking-[0.22em] uppercase text-[#e6e2d3] mt-5">
+        BRGY. SAN SEBASTIAN &nbsp;&middot;&nbsp; KAWIT, CAVITE
+      </p>
+      <p class="text-[11px] sm:text-xs text-[#9cb0a4] font-light leading-relaxed max-w-2xl mt-7">
+        Sample computations and property details are for cascading purposes only. Prices, availability, financing terms, and unit specifications must be confirmed with an authorized property representative.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbws1isvVxpX_vMmakgtgXPlMeC2KqT1jJYKTvELTm8C2U6Y8AqyXVwRUucOyUEv4eXX/exec";
+
+    const MODELS = {
+      chesca_basic: {
+        series: "chesca",
+        shortTitle: "Chesca Basic Inner",
+        shortSub: "36 sqm Floor • 44 sqm Lot • ₱2.73M",
+        categoryPill: "Townhouse • Complete Turnover",
+        lotPill: "36 sqm Floor • 44 sqm Lot",
+        photoBadge: "Chesca Basic Inner • Complete Turnover",
+        turnoverNote: "TCP: ₱2,725,800 • ₱10,000 Reservation",
+        headline: "Chesca Basic Inner — Practical na panimulang tahanan na may parking space.",
+        desc: "Complete turnover townhouse sa Comelec Village, Brgy. San Sebastian, Kawit na may 36 sqm floor area at 44 sqm lot area—may 2 bedrooms, 1 toilet & bath, at sariling parking space.",
+        ratioText: "36 sqm Floor / 44 sqm Lot",
+        floorPct: 45,
+        lotPct: 55,
+        floorLabel: "■ Floor Area: 36 sqm",
+        lotLabel: "■ Lot Area: 44 sqm",
+        rooms: "2 Bedrooms • 1 T&B",
+        exterior: "Complete Turnover • With Parking",
+        reservation: "₱10,000 to Reserve",
+        developer: "Masaito Homes",
+        tcp: "₱2,725,800",
+        dpLabel: "15 Mos. DP",
+        dp: "₱17,505.33",
+        ma: "₱20,519.72",
+        imgId: "1-mmH_TfQGuggaZBJm9Khu09JWW8Ehqnq"
+      },
+      chesca_exp_inner: {
+        series: "chesca",
+        shortTitle: "Chesca Expanded Inner",
+        shortSub: "40 sqm Floor • 44 sqm Lot • ₱2.87M",
+        categoryPill: "Townhouse • Complete Turnover",
+        lotPill: "40 sqm Floor • 44 sqm Lot",
+        photoBadge: "Chesca Expanded Inner • Complete Turnover",
+        turnoverNote: "TCP: ₱2,865,500 • ₱10,000 Reservation",
+        headline: "Chesca Expanded Inner — Dagdag na floor area para sa mas komportableng galaw.",
+        desc: "Expanded inner townhouse na may 40 sqm floor area sa 44 sqm lot area—kumpleto sa 2 bedrooms, 1 toilet & bath, complete turnover finishes, at parking space.",
+        ratioText: "40 sqm Floor / 44 sqm Lot",
+        floorPct: 48,
+        lotPct: 52,
+        floorLabel: "■ Floor Area: 40 sqm",
+        lotLabel: "■ Lot Area: 44 sqm",
+        rooms: "2 Bedrooms • 1 T&B",
+        exterior: "Complete Turnover • With Parking",
+        reservation: "₱10,000 to Reserve",
+        developer: "Masaito Homes",
+        tcp: "₱2,865,500",
+        dpLabel: "15 Mos. DP",
+        dp: "₱18,436.67",
+        ma: "₱21,571.37",
+        imgId: "1MGM-92ZSopvLeDOKiYDHTuglUF_YG_Xv"
+      },
+      chesca_exp_end: {
+        series: "chesca",
+        shortTitle: "Chesca Expanded End",
+        shortSub: "40 sqm Floor • 66 sqm Lot • ₱3.51M",
+        categoryPill: "End Unit Townhouse • Complete Turnover",
+        lotPill: "40 sqm Floor • 66 sqm Lot",
+        photoBadge: "Chesca Expanded End • 66 sqm Lot",
+        turnoverNote: "TCP: ₱3,509,000 • ₱10,000 Reservation",
+        headline: "Chesca Expanded End — Mas malaking 66 sqm end lot para sa dagdag na side space.",
+        desc: "End-unit townhouse na may 40 sqm floor area at mas maluwag na 66 sqm lot area—may 2 bedrooms, 1 toilet & bath, parking space, at complete turnover.",
+        ratioText: "40 sqm Floor / 66 sqm Lot",
+        floorPct: 38,
+        lotPct: 62,
+        floorLabel: "■ Floor Area: 40 sqm",
+        lotLabel: "■ Lot Area: 66 sqm (End Unit)",
+        rooms: "2 Bedrooms • 1 T&B",
+        exterior: "Complete Turnover • With Parking",
+        reservation: "₱10,000 to Reserve",
+        developer: "Masaito Homes",
+        tcp: "₱3,509,000",
+        dpLabel: "15 Mos. DP",
+        dp: "₱22,726.67",
+        ma: "₱26,415.61",
+        imgId: "1pzCD6mRE4Kt8PxQm0j5KF8X-_pCLVqZv"
+      },
+      audrey_basic_inner: {
+        series: "audrey",
+        shortTitle: "Audrey Basic Inner",
+        shortSub: "45 sqm Floor • 55 sqm Lot • ₱3.37M",
+        categoryPill: "Townhouse • Complete Turnover",
+        lotPill: "45 sqm Floor • 55 sqm Lot",
+        photoBadge: "Audrey Basic Inner • Complete Turnover",
+        turnoverNote: "TCP: ₱3,374,800 • ₱10,000 Reservation",
+        headline: "Audrey Basic Inner — Mas malapad na 45 sqm floor at 55 sqm lot.",
+        desc: "Two-storey townhouse na may 45 sqm floor area at 55 sqm lot area—may 2 bedrooms, 1 toilet & bath, parking space, at complete turnover finishes.",
+        ratioText: "45 sqm Floor / 55 sqm Lot",
+        floorPct: 45,
+        lotPct: 55,
+        floorLabel: "■ Floor Area: 45 sqm",
+        lotLabel: "■ Lot Area: 55 sqm",
+        rooms: "2 Bedrooms • 1 T&B",
+        exterior: "Complete Turnover • With Parking",
+        reservation: "₱10,000 to Reserve",
+        developer: "Masaito Homes",
+        tcp: "₱3,374,800",
+        dpLabel: "15 Mos. DP",
+        dp: "₱21,832.00",
+        ma: "₱25,405.36",
+        imgId: "1IXwLdJFF6hKa3O8gWC4S1YtU1svoPTi-"
+      },
+      audrey_basic_end: {
+        series: "audrey",
+        shortTitle: "Audrey Basic End",
+        shortSub: "45 sqm Floor • 77 sqm Lot • ₱4.46M",
+        categoryPill: "End Unit Townhouse • Complete Turnover",
+        lotPill: "45 sqm Floor • 77 sqm Lot",
+        photoBadge: "Audrey Basic End • 77 sqm Lot",
+        turnoverNote: "TCP: ₱4,455,440 • ₱10,000 Reservation",
+        headline: "Audrey Basic End — Generous 77 sqm end lot na may parking space.",
+        desc: "End-unit model na may 45 sqm floor area at maluwag na 77 sqm lot area—tampok ang 2 bedrooms, 1 toilet & bath, parking space, at complete turnover.",
+        ratioText: "45 sqm Floor / 77 sqm Lot",
+        floorPct: 37,
+        lotPct: 63,
+        floorLabel: "■ Floor Area: 45 sqm",
+        lotLabel: "■ Lot Area: 77 sqm (End Lot)",
+        rooms: "2 Bedrooms • 1 T&B",
+        exterior: "Complete Turnover • With Parking",
+        reservation: "₱10,000 to Reserve",
+        developer: "Masaito Homes",
+        tcp: "₱4,455,440",
+        dpLabel: "15 Mos. DP",
+        dp: "₱29,036.27",
+        ma: "₱33,540.38",
+        imgId: "1czB46QdJ3IzuY_qcR1hintLB5tx8jR0y"
+      },
+      audrey_exp_inner: {
+        series: "audrey",
+        shortTitle: "Audrey Expanded Inner",
+        shortSub: "63 sqm Floor • 67.50 sqm Lot • ₱4.49M",
+        categoryPill: "3-Bedroom Townhouse • Complete Turnover",
+        lotPill: "63 sqm Floor • 67.50 sqm Lot",
+        photoBadge: "Audrey Expanded Inner • 3BR & 2T&B",
+        turnoverNote: "TCP: ₱4,487,160 • ₱10,000 Reservation",
+        headline: "Audrey Expanded Inner — 3 Bedrooms at 2 Toilet & Bath sa ₱10,000 reservation.",
+        desc: "Expanded townhouse model sa Brgy. San Sebastian, Kawit na may 63 sqm floor area at 67.50 sqm lot area—may 3 bedrooms, 2 toilet & bath, parking space, at complete turnover.",
+        ratioText: "63 sqm Floor / 67.50 sqm Lot",
+        floorPct: 48,
+        lotPct: 52,
+        floorLabel: "■ Floor Area: 63 sqm",
+        lotLabel: "■ Lot Area: 67.50 sqm",
+        rooms: "3 Bedrooms • 2 T&B",
+        exterior: "Complete Turnover • With Parking",
+        reservation: "₱10,000 to Reserve",
+        developer: "Masaito Homes",
+        tcp: "₱4,487,160",
+        dpLabel: "15 Mos. DP",
+        dp: "₱29,247.73",
+        ma: "₱33,779.17",
+        imgId: "1iqAqP3hO-ySXBXMTQ6DJhMdF6cfE0aPb"
+      },
+      felicity: {
+        series: "single",
+        shortTitle: "Felicity",
+        shortSub: "47.25 sqm Floor • 66 sqm Lot • ₱4.53M",
+        categoryPill: "Single-Attached • With Balcony",
+        lotPill: "47.25 sqm Floor • 66 sqm Lot",
+        photoBadge: "Felicity • Balcony & Parking Space",
+        turnoverNote: "TCP: ₱4,526,200 • ₱20,000 Reservation",
+        headline: "Felicity — Single-attached home na may balcony at 66 sqm lot.",
+        desc: "Complete turnover model sa Comelec Village, Brgy. San Sebastian, Kawit na may 47.25 sqm floor area at 66 sqm lot area—may 2 bedrooms, 1 toilet & bath, balcony, at parking space.",
+        ratioText: "47.25 sqm Floor / 66 sqm Lot",
+        floorPct: 42,
+        lotPct: 58,
+        floorLabel: "■ Floor Area: 47.25 sqm",
+        lotLabel: "■ Lot Area: 66 sqm",
+        rooms: "2 Bedrooms • 1 T&B",
+        exterior: "Balcony • Parking • Complete",
+        reservation: "₱20,000 to Reserve",
+        developer: "Masaito Homes",
+        tcp: "₱4,526,200",
+        dpLabel: "18 Mos. DP",
+        dp: "₱36,607.22",
+        ma: "₱32,180.11",
+        imgId: "1ARgpNmvGBSrmWAMAYockD67-Wzz-hDu2"
+      },
+      danna: {
+        series: "single",
+        shortTitle: "Danna",
+        shortSub: "72.06 sqm Floor • 88 sqm Lot • ₱5.95M",
+        categoryPill: "Single-Attached • 3BR & Carport",
+        lotPill: "72.06 sqm Floor • 88 sqm Lot",
+        photoBadge: "Danna • 3BR, 2T&B, Carport & Balcony",
+        turnoverNote: "TCP: ₱5,951,160 • ₱20,000 Reservation",
+        headline: "Danna — Maluwag na 3-bedroom home na may carport at balcony.",
+        desc: "Single-attached home na may 72.06 sqm floor area at 88 sqm lot area—tampok ang 3 bedrooms, 2 toilet & bath, basic/small balcony, carport/parking space, at complete turnover.",
+        ratioText: "72.06 sqm Floor / 88 sqm Lot",
+        floorPct: 45,
+        lotPct: 55,
+        floorLabel: "■ Floor Area: 72.06 sqm",
+        lotLabel: "■ Lot Area: 88 sqm",
+        rooms: "3 Bedrooms • 2 T&B",
+        exterior: "Carport • Balcony • Complete",
+        reservation: "₱20,000 to Reserve",
+        developer: "Masaito Homes",
+        tcp: "₱5,951,160",
+        dpLabel: "18 Mos. DP",
+        dp: "₱48,481.89",
+        ma: "₱42,311.21",
+        imgId: "1KgME8HZIIpLk5WIACBRC256odPej6Vae"
+      },
+      era: {
+        series: "single",
+        shortTitle: "Era",
+        shortSub: "86 sqm Floor • 99 sqm Lot • ₱6.80M",
+        categoryPill: "Flagship 4-Bedroom • Complete Turnover",
+        lotPill: "86 sqm Floor • 99 sqm Lot",
+        photoBadge: "Era • 4 Bedrooms & 2 Toilet & Bath",
+        turnoverNote: "TCP: ₱6,802,720 • ₱50,000 Reservation",
+        headline: "Era — Pinakamalaking 4-bedroom residence sa 99 sqm lot.",
+        desc: "Pinakamalaking model sa Comelec Village na may 86 sqm floor area at 99 sqm lot area—kumpleto sa 4 bedrooms, 2 toilet & bath, parking space, at complete turnover.",
+        ratioText: "86 sqm Floor / 99 sqm Lot",
+        floorPct: 46,
+        lotPct: 54,
+        floorLabel: "■ Floor Area: 86 sqm",
+        lotLabel: "■ Lot Area: 99 sqm",
+        rooms: "4 Bedrooms • 2 T&B",
+        exterior: "Complete Turnover • With Parking",
+        reservation: "₱50,000 to Reserve",
+        developer: "Masaito Homes",
+        tcp: "₱6,802,720",
+        dpLabel: "18 Mos. DP",
+        dp: "₱53,911.56",
+        ma: "₱48,365.58",
+        imgId: "1VcSjb2j_4c0uIvBhAzaR3y8nEhZ6Lzxb"
+      }
+    };
+
+    const SERIES_KEYS = {
+      chesca: ["chesca_basic", "chesca_exp_inner", "chesca_exp_end"],
+      audrey: ["audrey_basic_inner", "audrey_basic_end", "audrey_exp_inner"],
+      single: ["felicity", "danna", "era"]
+    };
+
+    function bindDriveFlyer(imgEl, fileId) {
+      if (!imgEl || !fileId) return;
+      imgEl.onerror = function () {
+        if (!imgEl.dataset.fallbackUsed) {
+          imgEl.dataset.fallbackUsed = "1";
+          imgEl.src = `https://lh3.googleusercontent.com/d/${fileId}`;
+        } else {
+          imgEl.onerror = null;
+          imgEl.src = `https://drive.google.com/file/d/${fileId}/view?usp=drivesdk`;
+        }
+      };
+      delete imgEl.dataset.fallbackUsed;
+      imgEl.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w1400`;
+    }
+
+    try {
+      const MOMENTS = [
+        {
+          title: "Mas magaan ang buhay-pamilya kapag malapit sa biyahe at kumpleto na ang tahanan.",
+          desc: "Dito sa <strong class='font-semibold text-stone-800'>Comelec Village</strong> sa Brgy. San Sebastian, Kawit, Cavite, may 9 na complete-turnover house models na may parking space—mula sa compact townhouses hanggang 4-bedroom homes.",
+          indicator: "Chesca Series • ₱2.73M–₱3.51M",
+          label: "Chesca Expanded Inner • Townhouse",
+          note: "2 Bedrooms, 1 T&B, may parking space at ₱10,000 reservation.",
+          mainId: "1MGM-92ZSopvLeDOKiYDHTuglUF_YG_Xv",
+          peekId: "1iqAqP3hO-ySXBXMTQ6DJhMdF6cfE0aPb",
+          peekText: "Complete turnover na lahat ng units.",
+          blush: "#f7ebd4",
+          sage: "#e8f1eb"
+        },
+        {
+          title: "May 3-bedroom townhouse option na ₱10,000 lang ang reservation.",
+          desc: "Tingnan ang <strong class='font-semibold text-stone-800'>Audrey Expanded Inner</strong> (63 sqm floor / 67.50 sqm lot)—may 3 bedrooms, 2 toilet & bath, at parking space sa Brgy. San Sebastian, Kawit.",
+          indicator: "Audrey Series • ₱3.37M–₱4.49M",
+          label: "Audrey Expanded Inner • 3BR & 2T&B",
+          note: "63 sqm Floor Area, 67.50 sqm Lot Area, complete turnover.",
+          mainId: "1iqAqP3hO-ySXBXMTQ6DJhMdF6cfE0aPb",
+          peekId: "1ARgpNmvGBSrmWAMAYockD67-Wzz-hDu2",
+          peekText: "May inner at end-unit choices.",
+          blush: "#f5e8c7",
+          sage: "#e3efe7"
+        },
+        {
+          title: "Single-attached homes na may balcony at sariling carport.",
+          desc: "Piliin ang <strong class='font-semibold text-stone-800'>Felicity</strong> (2BR w/ Balcony) o <strong class='font-semibold text-stone-800'>Danna</strong> (3BR w/ Carport & Balcony) para sa mas maluwag na lote sa Kawit.",
+          indicator: "Felicity & Danna • Single-Attached",
+          label: "Felicity • 47.25 sqm Floor / 66 sqm Lot",
+          note: "2 Bedrooms, 1 T&B, may balcony at parking space.",
+          mainId: "1ARgpNmvGBSrmWAMAYockD67-Wzz-hDu2",
+          peekId: "1VcSjb2j_4c0uIvBhAzaR3y8nEhZ6Lzxb",
+          peekText: "66 sqm hanggang 88 sqm lot area.",
+          blush: "#f6e3c9",
+          sage: "#e8f1eb"
+        },
+        {
+          title: "Hanggang 4 bedrooms para sa lumalaking pamilya.",
+          desc: "Ang <strong class='font-semibold text-stone-800'>Era</strong> model ay may 86 sqm floor area at 99 sqm lot area—kumpleto sa 4 bedrooms, 2 toilet & bath, at parking space.",
+          indicator: "Era Model • 4 Bedrooms",
+          label: "Era • 86 sqm Floor / 99 sqm Lot",
+          note: "4 Bedrooms, 2 T&B, complete turnover sa Kawit, Cavite.",
+          mainId: "1VcSjb2j_4c0uIvBhAzaR3y8nEhZ6Lzxb",
+          peekId: "1-mmH_TfQGuggaZBJm9Khu09JWW8Ehqnq",
+          peekText: "Complete turnover by Masaito Homes.",
+          blush: "#f2dfbc",
+          sage: "#dfece3"
+        }
+      ];
+
+      const slideBars = document.querySelectorAll(".slide-bar");
+      const slideIndicatorText = document.getElementById("slideIndicatorText");
+      const heroTitle = document.getElementById("heroTitle");
+      const heroDesc = document.getElementById("heroDesc");
+      const mainStagePhoto = document.getElementById("mainStagePhoto");
+      const mainPhotoLabel = document.getElementById("mainPhotoLabel");
+      const mainPhotoNote = document.getElementById("mainPhotoNote");
+      const peekPhoto = document.getElementById("peekPhoto");
+      const peekCaption = document.getElementById("peekCaption");
+      const heroCardEl = document.getElementById("heroCard");
+
+      let currentSlide = 0;
+      let isPaused = false;
+
+      function selectMoment(idx) {
+        const m = MOMENTS[idx];
+        if (!m) return;
+        currentSlide = idx;
+
+        document.documentElement.style.setProperty("--warm-blush", m.blush);
+        document.documentElement.style.setProperty("--warm-sage", m.sage);
+
+        if (heroTitle) heroTitle.textContent = m.title;
+        if (heroDesc) heroDesc.innerHTML = m.desc;
+        if (mainPhotoLabel) mainPhotoLabel.textContent = m.label;
+        if (mainPhotoNote) mainPhotoNote.textContent = m.note;
+        if (peekCaption) peekCaption.textContent = m.peekText;
+        if (slideIndicatorText) slideIndicatorText.textContent = m.indicator;
+
+        if (mainStagePhoto && m.mainId) {
+          mainStagePhoto.style.opacity = "0.75";
+          bindDriveFlyer(mainStagePhoto, m.mainId);
+          setTimeout(() => { mainStagePhoto.style.opacity = "1"; }, 180);
+        }
+        if (peekPhoto && m.peekId) {
+          bindDriveFlyer(peekPhoto, m.peekId);
+        }
+
+        slideBars.forEach((bar, i) => {
+          bar.className = i === idx
+            ? "slide-bar h-[3px] flex-1 rounded-full bg-[#163324] transition-all duration-500"
+            : "slide-bar h-[3px] flex-1 rounded-full bg-[#ded5c3] transition-all duration-500";
+        });
+      }
+
+      selectMoment(0);
+
+      setInterval(() => {
+        if (!isPaused) {
+          selectMoment((currentSlide + 1) % MOMENTS.length);
+        }
+      }, 4800);
+
+      if (heroCardEl) {
+        heroCardEl.addEventListener("mouseenter", () => { isPaused = true; });
+        heroCardEl.addEventListener("mouseleave", () => {
+          isPaused = false;
+          heroCardEl.style.transform = "";
+        });
+      }
+    } catch (err) {}
+
+    try {
+      let activeSeries = "chesca";
+      let activeModelKey = "chesca_basic";
+
+      const variantGrid = document.getElementById("variantGrid");
+      const modelPhoto = document.getElementById("modelPhoto");
+      const modelPhotoBadge = document.getElementById("modelPhotoBadge");
+      const modelTurnoverNote = document.getElementById("modelTurnoverNote");
+      const modelCategoryPill = document.getElementById("modelCategoryPill");
+      const modelLotPill = document.getElementById("modelLotPill");
+      const modelHeadline = document.getElementById("modelHeadline");
+      const modelDesc = document.getElementById("modelDesc");
+      const footprintRatioText = document.getElementById("footprintRatioText");
+      const barFloor = document.getElementById("barFloor");
+      const barLot = document.getElementById("barLot");
+      const barFloorLabel = document.getElementById("barFloorLabel");
+      const barLotLabel = document.getElementById("barLotLabel");
+      const specLayoutRooms = document.getElementById("specLayoutRooms");
+      const specExterior = document.getElementById("specExterior");
+      const specReservation = document.getElementById("specReservation");
+      const specDeveloper = document.getElementById("specDeveloper");
+      const compModelTag = document.getElementById("compModelTag");
+      const compTcp = document.getElementById("compTcp");
+      const compDpLabel = document.getElementById("compDpLabel");
+      const compDp = document.getElementById("compDp");
+      const compMa = document.getElementById("compMa");
+      const selectModelForFormBtn = document.getElementById("selectModelForFormBtn");
+      const modelFormStatus = document.getElementById("modelFormStatus");
+
+      function renderVariantButtons(seriesKey) {
+        if (!variantGrid) return;
+        const keys = SERIES_KEYS[seriesKey] || SERIES_KEYS.chesca;
+        variantGrid.innerHTML = keys.map((k) => {
+          const item = MODELS[k];
+          const isSelected = k === activeModelKey;
+          return `
+            <button
+              type="button"
+              data-model-key="${k}"
+              class="variant-btn px-5 py-3.5 rounded-2xl text-left border transition-all cursor-pointer ${
+                isSelected
+                  ? "border-[#12261b] bg-[#12261b] text-[#f7f2e7] shadow-lg"
+                  : "border-[#e2d6bf] bg-[#faf6ee] hover:border-[#b8843b] text-stone-900"
+              }"
+            >
+              <span class="text-[10px] font-semibold uppercase tracking-[0.2em] block ${
+                isSelected ? "text-[#e8b959]" : "text-[#9b6d2c]"
+              }">
+                ${item.rooms}
+              </span>
+              <span class="font-serif-display text-xl font-semibold block mt-0.5 ${
+                isSelected ? "text-white" : "text-stone-900"
+              }">
+                ${item.shortTitle}
+              </span>
+              <span class="text-[11px] font-light block mt-0.5 ${
+                isSelected ? "text-stone-300" : "text-stone-500"
+              }">
+                ${item.shortSub}
+              </span>
+            </button>
+          `;
+        }).join("");
+
+        variantGrid.querySelectorAll(".variant-btn").forEach((btn) => {
+          btn.addEventListener("click", () => applyModel(btn.dataset.modelKey));
+        });
+      }
+
+      function applyModel(modelKey) {
+        const m = MODELS[modelKey];
+        if (!m) return;
+        activeModelKey = modelKey;
+        activeSeries = m.series;
+
+        document.querySelectorAll(".series-tab").forEach((tab) => {
+          const active = tab.dataset.series === activeSeries;
+          tab.className = active
+            ? "series-tab px-4 py-2 rounded-xl text-xs font-semibold bg-[#12261b] text-[#f6ebd4] shadow-xs transition cursor-pointer"
+            : "series-tab px-4 py-2 rounded-xl text-xs font-medium text-stone-700 hover:text-stone-950 transition cursor-pointer";
+        });
+
+        renderVariantButtons(activeSeries);
+
+        bindDriveFlyer(modelPhoto, m.imgId);
+        if (modelPhoto) modelPhoto.alt = `${m.shortTitle} - Comelec Village Kawit`;
+        if (modelPhotoBadge) modelPhotoBadge.textContent = m.photoBadge;
+        if (modelTurnoverNote) modelTurnoverNote.textContent = m.turnoverNote;
+        if (modelCategoryPill) modelCategoryPill.textContent = m.categoryPill;
+        if (modelLotPill) modelLotPill.textContent = m.lotPill;
+        if (modelHeadline) modelHeadline.textContent = m.headline;
+        if (modelDesc) modelDesc.textContent = m.desc;
+        if (footprintRatioText) footprintRatioText.textContent = m.ratioText;
+        if (barFloor) barFloor.style.width = m.floorPct + "%";
+        if (barLot) barLot.style.width = m.lotPct + "%";
+        if (barFloorLabel) barFloorLabel.textContent = m.floorLabel;
+        if (barLotLabel) barLotLabel.textContent = m.lotLabel;
+        if (specLayoutRooms) specLayoutRooms.textContent = m.rooms;
+        if (specExterior) specExterior.textContent = m.exterior;
+        if (specReservation) specReservation.textContent = m.reservation;
+        if (specDeveloper) specDeveloper.textContent = m.developer;
+        if (compModelTag) compModelTag.textContent = m.shortTitle;
+        if (compTcp) compTcp.textContent = m.tcp;
+        if (compDpLabel) compDpLabel.textContent = m.dpLabel;
+        if (compDp) compDp.textContent = m.dp;
+        if (compMa) compMa.textContent = m.ma;
+        if (modelFormStatus) modelFormStatus.textContent = "";
+      }
+
+      document.querySelectorAll(".series-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const s = tab.dataset.series;
+          const firstKey = (SERIES_KEYS[s] || SERIES_KEYS.chesca)[0];
+          applyModel(firstKey);
+        });
+      });
+
+      if (selectModelForFormBtn) {
+        selectModelForFormBtn.addEventListener("click", () => {
+          const m = MODELS[activeModelKey] || MODELS.chesca_basic;
+          const notesEl = document.getElementById("notes");
+          const line = `Interested Model: ${m.shortTitle} (${m.lotPill}, ${m.rooms}, TCP ${m.tcp}).`;
+          if (notesEl && !notesEl.value.includes(line)) {
+            notesEl.value = notesEl.value.trim()
+              ? `${notesEl.value.trim()}\n${line}`
+              : line;
+          }
+          if (modelFormStatus) {
+            modelFormStatus.textContent = `Nailagay na ang ${m.shortTitle} sa form sa ibaba.`;
+          }
+          const formSec = document.getElementById("kuha-detalye");
+          if (formSec) {
+            formSec.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      }
+
+      applyModel("chesca_basic");
+    } catch (err) {}
+
+    try {
+      const PICKS = {
+        oras: {
+          badge: "Rekomendado: Chesca & Audrey Basic",
+          heading: "Complete turnover townhouse na ₱10,000 lang ang reservation.",
+          body: "Swak sa panimulang pamilya ang <strong class='font-medium text-white'>Chesca Basic/Expanded</strong> (₱2.72M–₱2.86M TCP) at <strong class='font-medium text-white'>Audrey Basic Inner</strong> (₱3.37M TCP)—parehong 2 bedrooms, complete turnover, at may sariling parking space sa Kawit.",
+          imgId: "1-mmH_TfQGuggaZBJm9Khu09JWW8Ehqnq",
+          caption: "Chesca Basic Inner — ₱10,000 reservation, complete turnover.",
+          summaryText: "Priority: Starter Family (Chesca / Audrey Basic Series)"
+        },
+        bata: {
+          badge: "Rekomendado: End Units, Felicity & Danna",
+          heading: "May balcony, carport, o mas maluwag na end lot para sa pamilya.",
+          body: "Piliin ang <strong class='font-medium text-white'>Chesca/Audrey End Units</strong> (66–77 sqm lot) o ang single-attached models na <strong class='font-medium text-white'>Felicity</strong> (47.25 sqm floor w/ Balcony) at <strong class='font-medium text-white'>Danna</strong> (72.06 sqm floor w/ Carport & Balcony).",
+          imgId: "1ARgpNmvGBSrmWAMAYockD67-Wzz-hDu2",
+          caption: "Felicity — 47.25 sqm Floor, 66 sqm Lot, may balcony.",
+          summaryText: "Priority: Dagdag Espasyo (End Units / Felicity / Danna)"
+        },
+        bukas: {
+          badge: "Rekomendado: Audrey Expanded, Danna & Era",
+          heading: "3 hanggang 4 bedrooms na may 2 toilet & bath para sa lumalaking pamilya.",
+          body: "Para sa mas maraming kwarto, piliin ang <strong class='font-medium text-white'>Audrey Expanded Inner</strong> (3BR, 2T&B, ₱10k Res.), <strong class='font-medium text-white'>Danna</strong> (3BR, 2T&B, 88 sqm lot), o <strong class='font-medium text-white'>Era</strong> (4BR, 2T&B, 99 sqm lot).",
+          imgId: "1VcSjb2j_4c0uIvBhAzaR3y8nEhZ6Lzxb",
+          caption: "Era — 4 Bedrooms, 2 T&B, 86 sqm Floor / 99 sqm Lot.",
+          summaryText: "Priority: Malaking Pamilya (Audrey Expanded / Danna / Era)"
+        }
+      };
+
+      let currentPickKey = "oras";
+      const pickButtons = document.querySelectorAll(".pick-btn");
+      const pickBadge = document.getElementById("pickBadge");
+      const pickHeading = document.getElementById("pickHeading");
+      const pickBody = document.getElementById("pickBody");
+      const pickPhoto = document.getElementById("pickPhoto");
+      const pickPhotoCaption = document.getElementById("pickPhotoCaption");
+      const commuteSlider = document.getElementById("commuteSlider");
+      const commuteLabel = document.getElementById("commuteLabel");
+      const commuteImpact = document.getElementById("commuteImpact");
+      const applyPriorityBtn = document.getElementById("applyPriorityBtn");
+      const priorityCopiedTag = document.getElementById("priorityCopiedTag");
+      const notesInput = document.getElementById("notes");
+
+      function updateCommuteCalc() {
+        if (!commuteSlider) return;
+        const mins = Number(commuteSlider.value) || 60;
+        const monthlyHours = ((mins * 30) / 60).toFixed(1).replace(/\.0$/, "");
+        if (commuteLabel) {
+          commuteLabel.textContent = `${mins} mins / araw (~${monthlyHours} hrs / buwan)`;
+        }
+        if (commuteImpact) {
+          commuteImpact.textContent = `Katumbas ng dagdag na ${mins} minutong pahinga kasama ang pamilya bawat araw dahil malapit sa Kawit Exit.`;
+        }
+      }
+
+      function selectPick(key) {
+        const data = PICKS[key];
+        if (!data) return;
+        currentPickKey = key;
+
+        if (pickBadge) pickBadge.textContent = data.badge;
+        if (pickHeading) pickHeading.textContent = data.heading;
+        if (pickBody) pickBody.innerHTML = data.body;
+        if (pickPhoto) bindDriveFlyer(pickPhoto, data.imgId);
+        if (pickPhotoCaption) pickPhotoCaption.textContent = data.caption;
+        if (priorityCopiedTag) priorityCopiedTag.textContent = "";
+
+        pickButtons.forEach((b) => {
+          b.className = "pick-btn p-4.5 rounded-2xl text-left border border-[#e5d9c3] bg-[#faf6ee] hover:border-[#b8843b] transition-all duration-200 cursor-pointer";
+        });
+        const activeBtn = document.querySelector(`.pick-btn[data-pick="${key}"]`);
+        if (activeBtn) {
+          activeBtn.className = "pick-btn p-4.5 rounded-2xl text-left border border-[#163324] bg-[#eef5f0]/75 transition-all duration-200 cursor-pointer";
+        }
+      }
+
+      pickButtons.forEach((btn) => {
+        btn.addEventListener("click", () => selectPick(btn.dataset.pick));
+      });
+
+      if (commuteSlider) {
+        commuteSlider.addEventListener("input", updateCommuteCalc);
+        updateCommuteCalc();
+      }
+
+      if (applyPriorityBtn && notesInput) {
+        applyPriorityBtn.addEventListener("click", () => {
+          const data = PICKS[currentPickKey] || PICKS.oras;
+          const mins = commuteSlider ? commuteSlider.value : "60";
+          const line = `${data.summaryText} • Na-save na oras: ${mins} mins/araw.`;
+          if (!notesInput.value.includes(line)) {
+            notesInput.value = notesInput.value.trim()
+              ? `${notesInput.value.trim()}\n${line}`
+              : line;
+          }
+          if (priorityCopiedTag) {
+            priorityCopiedTag.textContent = "Nailagay na sa form sa ibaba.";
+          }
+          const targetSection = document.getElementById("kuha-detalye");
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      }
+    } catch (err) {}
+
+    try {
+      const formEl = document.getElementById("inquiryForm");
+      if (formEl) {
+        formEl.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const fullName = document.getElementById("fullName").value.trim();
+          const phone = document.getElementById("phone").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const notes = document.getElementById("notes").value.trim();
+          const feedback = document.getElementById("formFeedback");
+          const btn = document.getElementById("submitBtn");
+
+          const payload = {
+            fullName,
+            phone,
+            email,
+            notes,
+            project: "Comelec Village - San Sebastian, Kawit"
+          };
+
+          btn.disabled = true;
+          btn.textContent = "Pinapadala...";
+          feedback.classList.add("hidden");
+
+          try {
+            await fetch(APPS_SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+              },
+              body: JSON.stringify(payload)
+            });
+
+            feedback.textContent = `Salamat, ${fullName}. Naipadala na ang contact (${phone}) at email (${email}) mo para sa Comelec Village (Brgy. San Sebastian, Kawit, Cavite).`;
+            feedback.classList.remove("hidden");
+            e.target.reset();
+          } catch (err) {
+            feedback.textContent = `May error habang pinapadala ang detalye. Pakisubukan ulit.`;
+            feedback.classList.remove("hidden");
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Ipadala Ang Contact & Email Ko";
+          }
+        });
+      }
+    } catch (err) {}
+  </script>
+</body>
+</html>
